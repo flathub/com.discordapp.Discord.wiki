@@ -1,4 +1,3 @@
-# Rich Precense (discord-rpc)
 Due to how flatpak's sandboxing works, we cannot export Discord RP socket under it's default path, so it's exported under different one. See [#29](../issues/29) for details.
 ## Common host apps
 Run `ln -s discord/ipc-0 $XDG_RUNTIME_DIR/discord-ipc-0` to make Discord RP available to apps.
