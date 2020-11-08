@@ -3,6 +3,13 @@ Due to how flatpak sandboxing works, we cannot export Discord RP socket under it
 ## Regular (unsandboxed) apps
 Run `ln -sf {app/com.discordapp.Discord,$XDG_RUNTIME_DIR}/discord-ipc-0` to make Discord RP available to apps.
 
+Make this permanent with:
+```bash
+mkdir -p ~/.config/user-tmpfiles.d
+echo 'L %t/discord-ipc-0 - - - - app/com.discordapp.Discord/discord-ipc-0' > ~/.config/user-tmpfiles.d/discord-rpc.conf
+systemctl --user enable systemd-tmpfiles-setup.service
+```
+
 ## Flatpak apps
 Flatpak'ed app would need 
 1. permission to access `$XDG_RUNTIME_DIR/app/com.discordapp.Discord/`
