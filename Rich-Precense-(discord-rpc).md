@@ -12,7 +12,7 @@ systemctl --user enable --now systemd-tmpfiles-setup.service
 
 ## Flatpak applications
 
-Flatpak applications need : 
+Flatpak applications need certain changes inside of the flatpak environment to connect up properly : 
 
 1. Permission to access `$XDG_RUNTIME_DIR/app/com.discordapp.Discord/`
 2. A symlink at `$XDG_RUNTIME_DIR/discord-ipc-0` pointing to `$XDG_RUNTIME_DIR/app/com.discordapp.Discord/discord-ipc-0`
