@@ -1,7 +1,7 @@
 Due to how flatpak sandboxing works, we cannot export Discord RP socket under it's default path, so it's exported under different one. See [#29](../issues/29) for details. The work is already done in the Discord Flathub package, this is meant for application who want to talk to Discord.
 
 ## Unsandboxed applications
-Run `ln -sf {app/com.discordapp.Discord,$XDG_RUNTIME_DIR}/discord-ipc-0` to make Discord RPC available to apps which expect the normal location.
+Run `ln -sf $XDG_RUNTIME_DIR/{app/com.discordapp.Discord,}/discord-ipc-0` to make Discord RPC available to apps which expect the normal location.
 
 You can make this permanent with:
 ```bash
